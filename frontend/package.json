@@ -1,0 +1,10 @@
+{
+  "name": "pos",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "npm run dev -w @pos/app",
+    "build": "npm run build -w @pos/app",
+    "typecheck": "npm run typecheck -w @pos/sync && npm run typecheck -w @pos/app"
+  }
+}

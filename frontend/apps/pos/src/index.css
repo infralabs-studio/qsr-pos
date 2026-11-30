@@ -1,0 +1,45 @@
+@import "tailwindcss";
+@import "@fontsource-variable/figtree";
+
+/* Design tokens. Fonts are bundled (not fetched from a CDN) so the till
+   renders identically with no internet. */
+@theme {
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #14211d;       /* text, strong UI */
+  --color-ink-soft: #52635d;  /* secondary text */
+  --color-field: #e8edeb;     /* app background */
+  --color-paper: #ffffff;     /* tiles, ticket */
+  --color-line: #d2dad6;      /* borders */
+  --color-pine: #0f5c4d;      /* primary action */
+  --color-pine-deep: #0a4237;
+  --color-marigold: #f2b431;  /* attention: changes, required, offline */
+  --color-chili: #b3261e;     /* destructive */
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--color-field);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  /* Tablet till behaviour: no text selection, no pull-to-refresh, no double-tap zoom */
+  user-select: none;
+  -webkit-user-select: none;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--color-marigold); outline-offset: 2px; }
+
+/* Motion that answers a tap: the changed number flashes marigold. */
+@keyframes tick { from { background-color: var(--color-marigold); } to { background-color: transparent; } }
+.tick { animation: tick 600ms ease-out; border-radius: 0.5rem; }
+@keyframes rise { from { transform: translateY(2rem); opacity: 0; } to { transform: none; opacity: 1; } }
+.rise { animation: rise 180ms ease-out; }
+@media (prefers-reduced-motion: reduce) { .tick, .rise { animation: none; } }
+
+/* Inputs must stay selectable/typeable even though the rest of the till is not. */
+input, textarea { user-select: text; -webkit-user-select: text; font: inherit; }
